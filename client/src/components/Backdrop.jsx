@@ -1,4 +1,7 @@
 // Latar "blue hour": gradien langit, bulan bergaris, awan kasumi (霞), dan grid.
+// Saat musim natal: ditambah salju turun dan tumpukan salju di cakrawala.
+import { IS_CHRISTMAS } from '../season.js';
+import Snowfall from './Snowfall.jsx';
 
 // ── Awan kasumi ──────────────────────────────────────────────
 // Motif kabut tradisional Jepang: batang horizontal berujung bulat yang
@@ -55,7 +58,20 @@ const CLOUDS = [
   { shape: 'kecil', top: 30, left: 82, width: 13, dur: 44, range: 5, desktopOnly: true },
 ];
 
-export default function Backdrop() {
+// Tumpukan salju di cakrawala (musim natal). Bukit-bukit lembut, bukan garis lurus.
+function Snowbank() {
+  return (
+    <svg className="snowbank" viewBox="0 0 1200 120" preserveAspectRatio="none">
+      <path
+        className="snowbank-back"
+        d="M0 70 C120 40 220 52 330 62 S560 30 690 48 S930 72 1040 50 S1170 40 1200 46 V120 H0 Z"
+      />
+      <path d="M0 88 C140 64 260 82 400 78 S640 60 780 76 S1010 92 1120 74 S1180 70 1200 72 V120 H0 Z" />
+    </svg>
+  );
+}
+
+export default function Backdrop({ snow = false }) {
   return (
     <div className="backdrop" aria-hidden="true">
       <div className="backdrop-sun" />
@@ -76,6 +92,8 @@ export default function Backdrop() {
         </div>
       ))}
       <div className="backdrop-grid" />
+      {IS_CHRISTMAS && <Snowbank />}
+      {IS_CHRISTMAS && snow && <Snowfall />}
     </div>
   );
 }

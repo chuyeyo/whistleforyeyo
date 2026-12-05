@@ -1,12 +1,24 @@
 import { MotionConfig, motion } from 'motion/react';
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link, Route, Routes, useLocation, useOutlet } from 'react-router';
 import Backdrop from './components/Backdrop.jsx';
 import { page } from './motion.js';
 import Admin from './pages/Admin.jsx';
 import AdminLogin from './pages/AdminLogin.jsx';
 import Home from './pages/Home.jsx';
+import { IS_CHRISTMAS, loadSnowPref, saveSnowPref } from './season.js';
 import { scrollToTop, useSmoothScroll } from './useSmoothScroll.js';
+
+// Topi Santa mungil yang bertengger miring di kepala burung (musim natal).
+function SantaHat() {
+  return (
+    <svg className="santa-hat" viewBox="0 0 24 20" aria-hidden="true">
+      <path className="hat-body" d="M4 15 C6 8 10 3 16 3 C19 3 21 5 21 8 C19 6 17 6 16 8 C15 11 16 13 17 15 Z" />
+      <rect className="hat-trim" x="2.5" y="13.5" width="16" height="4.5" rx="2.25" />
+      <circle className="hat-trim" cx="21.2" cy="8.6" r="2.4" />
+    </svg>
+  );
+}
 
 function Layout() {
   useSmoothScroll();
@@ -23,16 +35,39 @@ function Layout() {
     mounted.current = true;
   }, [pathname]);
 
+  const [snow, setSnow] = useState(loadSnowPref);
+  const toggleSnow = () => {
+    setSnow((on) => {
+      saveSnowPref(!on);
+      return !on;
+    });
+  };
+
   return (
     <div className="shell">
-      <Backdrop />
+      <Backdrop snow={snow} />
       <header className="topbar">
         <Link to="/" className="brand">
-          <img src="/favicon-burung.svg" alt="" width="28" height="28" />
+          <span className="brand-logo">
+            <img src="/favicon-burung.svg" alt="" width="28" height="28" />
+            {IS_CHRISTMAS && <SantaHat />}
+          </span>
           <span>
             whistle<em>for</em>yeyo
           </span>
         </Link>
+        {IS_CHRISTMAS && (
+          <button
+            type="button"
+            className="snow-toggle"
+            onClick={toggleSnow}
+            aria-pressed={snow}
+            title={snow ? 'Hentikan salju' : 'Turunkan salju'}
+          >
+            <span aria-hidden="true">❄</span>
+            <span className="snow-toggle-text">{snow ? 'Salju: nyala' : 'Salju: mati'}</span>
+          </button>
+        )}
       </header>
       <main>
         {/* Halaman baru langsung tampil dan cukup memudar masuk. Tidak menunggu halaman lama

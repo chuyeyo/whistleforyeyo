@@ -5,6 +5,7 @@ import WhisperCard from '../components/WhisperCard.jsx';
 import WhisperForm from '../components/WhisperForm.jsx';
 import { OWNER_NAME } from '../config.js';
 import { fadeUp, stagger } from '../motion.js';
+import { IS_CHRISTMAS } from '../season.js';
 
 // Form menyusul setelah teks hero selesai muncul.
 const fadeUpLate = {
@@ -80,7 +81,7 @@ export default function Home() {
     <>
       <motion.section className="hero" variants={stagger(0.08)} initial="hidden" animate="show">
         <motion.p className="eyebrow" variants={fadeUp}>
-          psst…
+          {IS_CHRISTMAS ? 'psst… selamat natal & tahun baru' : 'psst…'}
         </motion.p>
         <motion.h1 variants={fadeUp}>
           Ada rahasia yang mau kamu bisikkan ke <em>{OWNER_NAME}</em>?
