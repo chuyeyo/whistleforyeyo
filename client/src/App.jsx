@@ -1,8 +1,9 @@
 import { MotionConfig, motion } from 'motion/react';
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Route, Routes, useLocation, useOutlet } from 'react-router';
 import Backdrop from './components/Backdrop.jsx';
 import { page } from './motion.js';
+import { createMusicBox } from './musicbox.js';
 import Admin from './pages/Admin.jsx';
 import AdminLogin from './pages/AdminLogin.jsx';
 import Home from './pages/Home.jsx';
@@ -43,13 +44,43 @@ function Layout() {
     });
   };
 
+  // Musik kotak musik: dibuat saat pertama diklik (browser hanya mengizinkan suara setelah klik).
+  // Sengaja tidak diingat antar kunjungan: musik tidak boleh tiba-tiba berbunyi.
+  const musicBox = useRef(null);
+  const [music, setMusic] = useState(false);
+  const toggleMusic = () => {
+    if (music) {
+      musicBox.current?.stop();
+      setMusic(false);
+      return;
+    }
+    musicBox.current ??= createMusicBox();
+    if (!musicBox.current) return; // browser tanpa Web Audio
+    musicBox.current.play();
+    window.dispatchEvent(new Event('wfy:music-play'));
+    setMusic(true);
+  };
+
+  useEffect(() => {
+    const quiet = () => {
+      musicBox.current?.stop();
+      setMusic(false);
+    };
+    window.addEventListener('wfy:song-play', quiet);
+    return () => {
+      window.removeEventListener('wfy:song-play', quiet);
+      musicBox.current?.destroy();
+      musicBox.current = null;
+    };
+  }, []);
+
   return (
     <div className="shell">
       <Backdrop snow={snow} />
       <header className="topbar">
         <Link to="/" className="brand">
           <span className="brand-logo">
-            <img src="/favicon-burung.svg" alt="" width="28" height="28" />
+            <img src={IS_CHRISTMAS ? '/favicon-burung-natal.svg' : '/favicon-burung.svg'} alt="" width="28" height="28" />
             {IS_CHRISTMAS && <SantaHat />}
           </span>
           <span>
@@ -57,16 +88,28 @@ function Layout() {
           </span>
         </Link>
         {IS_CHRISTMAS && (
-          <button
-            type="button"
-            className="snow-toggle"
-            onClick={toggleSnow}
-            aria-pressed={snow}
-            title={snow ? 'Hentikan salju' : 'Turunkan salju'}
-          >
-            <span aria-hidden="true">❄</span>
-            <span className="snow-toggle-text">{snow ? 'Salju: nyala' : 'Salju: mati'}</span>
-          </button>
+          <div className="season-controls">
+            <button
+              type="button"
+              className="snow-toggle"
+              onClick={toggleMusic}
+              aria-pressed={music}
+              title={music ? 'Hentikan musik' : 'Putar Silent Night versi kotak musik'}
+            >
+              <span aria-hidden="true">♪</span>
+              <span className="snow-toggle-text">{music ? 'Musik: nyala' : 'Musik: mati'}</span>
+            </button>
+            <button
+              type="button"
+              className="snow-toggle"
+              onClick={toggleSnow}
+              aria-pressed={snow}
+              title={snow ? 'Hentikan salju' : 'Turunkan salju'}
+            >
+              <span aria-hidden="true">❄</span>
+              <span className="snow-toggle-text">{snow ? 'Salju: nyala' : 'Salju: mati'}</span>
+            </button>
+          </div>
         )}
       </header>
       <main>

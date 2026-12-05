@@ -941,35 +941,102 @@ html.lenis body {
 }
 
 /* ───────── Musim natal ([data-season="natal"], 1 Des – 6 Jan) ─────────
-   Tetap blue hour yang tenang. Natalnya hadir lewat salju dan sedikit merah cranberry pudar. */
+   Palet merah-hijau yang tetap kalem: hijau cemara + merah cranberry, sedikit emas
+   untuk lampu. Semua token warna ditimpa, jadi tombol, judul, dan kartu ikut berubah. */
 :root {
-  --snow: 168 189 226; /* di langit terang, salju putih tak terlihat: pakai biru-abu lembut */
-  --snow-edge: 168 189 226;
-  --snowbank: rgb(255 255 255 / 0.92);
-  --snowbank-back: rgb(232 239 250 / 0.9);
   --cranberry: #b04a5a;
   --hat-trim: #ffffff;
 }
 
+[data-season="natal"] {
+  /* Terang: senja bersalju, langit krem ke hijau pucat */
+  --bg: #f5f2ea;
+  --bg-gradient: linear-gradient(180deg, #fbf8f1 0%, #f2efe5 35%, #e5ebe2 65%, #d5e1d7 88%, #cddbd0 100%);
+  --surface: rgb(255 255 252 / 0.86);
+  --surface-2: rgb(240 238 229 / 0.92);
+  --field: #fffdf8;
+  --ink: #1f2a24;
+  --muted: #5c6a62;
+  --line: rgb(47 90 70 / 0.16);
+  --accent: #2f6b4f;
+  --accent-hover: #24563f;
+  --accent-ink: #ffffff;
+  --accent-soft: #e2ede5;
+  --accent-2: #a8434f;
+  --title-gradient: linear-gradient(90deg, #2f6b4f, #4f8a64 45%, #b04a5a);
+  --focus: rgb(47 107 79 / 0.35);
+  --shadow: 0 1px 2px rgb(31 42 36 / 0.05), 0 12px 32px rgb(47 80 60 / 0.1);
+
+  --snow: 170 186 180; /* di langit terang, salju putih tak terlihat: abu kehijauan lembut */
+  --snow-edge: 170 186 180;
+  --moon: #fffaf0;
+  --moon-glow: rgb(255 236 200 / 0.55);
+  --tree-far: rgb(79 128 100 / 0.32);
+  --tree-near: rgb(47 94 71 / 0.62);
+  --ground-back: rgb(255 255 255 / 0.75);
+  --ground: #ffffff;
+  --wire: rgb(40 60 50 / 0.45);
+  --bulb-red: #c95463;
+  --bulb-green: #3f8a5f;
+  --bulb-gold: #e0b04f;
+  --bulb-cap: #8c8c80;
+}
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --snow: 236 243 255;
-    --snow-edge: 200 218 255;
-    --snowbank: rgb(196 213 240 / 0.26);
-    --snowbank-back: rgb(160 185 230 / 0.14);
     --cranberry: #d9788a;
-    --hat-trim: #eef3ff;
+    --hat-trim: #f3f1ea;
   }
-}
 
-[data-season="natal"] {
-  --title-gradient: linear-gradient(90deg, #2f63b0, #5f86d4 55%, var(--cranberry));
-}
-
-@media (prefers-color-scheme: dark) {
   [data-season="natal"] {
-    --title-gradient: linear-gradient(90deg, #9fc0f7, #c3d2f7 55%, var(--cranberry));
+    /* Gelap: malam hutan cemara */
+    --bg: #0b1512;
+    --bg-gradient: linear-gradient(180deg, #08100d 0%, #0c1915 35%, #11241d 65%, #183026 88%, #1c3a2d 100%);
+    --surface: rgb(13 25 21 / 0.84);
+    --surface-2: rgb(24 40 34 / 0.88);
+    --field: #0a1411;
+    --ink: #e8efe9;
+    --muted: #a2b4a9;
+    --line: rgb(170 220 190 / 0.14);
+    --accent: #8fcaa3;
+    --accent-hover: #a8d8b8;
+    --accent-ink: #0a1912;
+    --accent-soft: rgb(143 202 163 / 0.12);
+    --accent-2: #e28b97;
+    --title-gradient: linear-gradient(90deg, #8fcaa3, #c4e2cd 45%, #e28b97);
+    --focus: rgb(143 202 163 / 0.4);
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.3);
+
+    --snow: 238 244 240;
+    --snow-edge: 210 232 220;
+    --moon: #f4f1e6;
+    --moon-glow: rgb(244 241 230 / 0.18);
+    --tree-far: rgb(28 58 45 / 0.9);
+    --tree-near: #07100c;
+    --ground-back: #1f3329;
+    --ground: #2f463b; /* salju di bawah cahaya bulan: padat, tidak tembus pandang */
+    --wire: rgb(200 220 210 / 0.35);
+    --bulb-red: #ef7f8e;
+    --bulb-green: #7fd19f;
+    --bulb-gold: #f2c96b;
+    --bulb-cap: #5c665f;
   }
+}
+
+/* Beri ruang untuk untaian lampu di atas topbar */
+[data-season="natal"] .topbar {
+  padding-top: 44px;
+}
+
+.backdrop-natal .xmas-moon {
+  position: absolute;
+  top: 14vh;
+  right: 9vw;
+  width: clamp(90px, 16vw, 190px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 36%, var(--moon), color-mix(in srgb, var(--moon) 86%, #c8c2ae));
+  box-shadow: 0 0 60px 24px var(--moon-glow);
 }
 
 .snowfall {
@@ -979,17 +1046,105 @@ html.lenis body {
   height: 100%;
 }
 
-.snowbank {
+.forest {
   position: absolute;
   left: 0;
   bottom: 0;
   width: 100%;
-  height: clamp(48px, 9vh, 110px);
-  fill: var(--snowbank);
+  height: clamp(130px, 26vh, 260px);
 }
 
-.snowbank .snowbank-back {
-  fill: var(--snowbank-back);
+.forest-far {
+  fill: var(--tree-far);
+}
+
+.forest-near {
+  fill: var(--tree-near);
+}
+
+.forest-snow-back {
+  fill: var(--ground-back);
+}
+
+.forest-snow {
+  fill: var(--ground);
+}
+
+/* Untaian lampu di tepi atas layar */
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(36px, 4.2vw, 54px);
+  overflow: visible;
+}
+
+.garland-wire {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1.5;
+}
+
+.bulb-cap {
+  fill: var(--bulb-cap);
+}
+
+.bulb-red {
+  --bulb: var(--bulb-red);
+}
+
+.bulb-green {
+  --bulb: var(--bulb-green);
+}
+
+.bulb-gold {
+  --bulb: var(--bulb-gold);
+}
+
+.bulb-glass {
+  fill: var(--bulb);
+}
+
+.bulb-glow {
+  fill: var(--bulb);
+  opacity: 0.18;
+  filter: blur(4px);
+}
+
+/* Berkelip pelan, tidak berkedip-kedip */
+.bulb-glass,
+.bulb-glow {
+  animation: twinkle 3.2s ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.55;
+  }
+}
+
+.bulb-glow {
+  animation-name: twinkle-glow;
+}
+
+@keyframes twinkle-glow {
+  from {
+    opacity: 0.28;
+  }
+  to {
+    opacity: 0.08;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb-glass,
+  .bulb-glow {
+    animation: none;
+  }
 }
 
 /* Logo burung + topi Santa */
@@ -1053,4 +1208,9 @@ html.lenis body {
   .snow-toggle-text {
     display: none;
   }
+}
+
+.season-controls {
+  display: flex;
+  gap: 8px;
 }

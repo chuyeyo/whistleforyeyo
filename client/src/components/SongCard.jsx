@@ -3,6 +3,9 @@ import { useEffect, useRef, useState } from 'react';
 // Hanya satu preview yang boleh berbunyi dalam satu waktu.
 let nowPlaying = null;
 
+// Musik latar natal dinyalakan: preview yang sedang berbunyi berhenti.
+window.addEventListener('wfy:music-play', () => nowPlaying?.pause());
+
 export default function SongCard({ song, action }) {
   const audioRef = useRef(null);
   const [playing, setPlaying] = useState(false);
@@ -12,7 +15,10 @@ export default function SongCard({ song, action }) {
   function toggle() {
     if (!audioRef.current) {
       const audio = new Audio(song.previewUrl);
-      audio.onplay = () => setPlaying(true);
+      audio.onplay = () => {
+        setPlaying(true);
+        window.dispatchEvent(new Event('wfy:song-play')); // musik latar natal ikut diam
+      };
       audio.onpause = () => setPlaying(false);
       audio.onended = () => setPlaying(false);
       audioRef.current = audio;
