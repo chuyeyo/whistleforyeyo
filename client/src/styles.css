@@ -845,10 +845,29 @@ textarea:focus {
   white-space: nowrap;
 }
 
+.tab {
+  position: relative;
+  transition: color 0.2s;
+}
+
 .tab.is-active {
-  background: var(--ink);
   border-color: var(--ink);
   color: var(--bg);
+}
+
+/* Latar tab aktif: satu elemen yang meluncur antar tab (layoutId di Admin.jsx). */
+.tab-pill {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--ink);
+  z-index: 0;
+}
+
+.tab-label,
+.tab .badge {
+  position: relative;
+  z-index: 1;
 }
 
 .badge {
@@ -863,4 +882,22 @@ textarea:focus {
 .tab.is-active .badge {
   background: var(--accent);
   color: var(--accent-ink);
+}
+
+/* ───────── Lenis (scroll halus) ───────── */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }

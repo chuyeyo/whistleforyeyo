@@ -73,7 +73,7 @@ export default function SongPicker({ value, onChange }) {
         </button>
       </div>
 
-      <div className="picker-results" aria-live="polite">
+      <div className="picker-results" aria-live="polite" data-lenis-prevent>
         {state.status === 'loading' && <p className="muted small">Mencari…</p>}
         {state.status === 'error' && <p className="error small">{state.error}</p>}
         {state.status === 'done' && state.songs.length === 0 && (

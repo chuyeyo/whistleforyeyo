@@ -1,8 +1,10 @@
+import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { api } from '../api.js';
 import WhisperCard from '../components/WhisperCard.jsx';
 import { LIMITS, OWNER_NAME } from '../config.js';
+import { spring, stagger } from '../motion.js';
 
 const TABS = [
   { key: 'all', label: 'Semua', stat: 'total' },
@@ -168,7 +170,9 @@ export default function Admin() {
             className={`tab ${filter === t.key ? 'is-active' : ''}`}
             onClick={() => setFilter(t.key)}
           >
-            {t.label}
+            {/* Satu "pil" yang meluncur ke tab aktif, bukan berganti warna mendadak. */}
+            {filter === t.key && <motion.span layoutId="tab-pill" className="tab-pill" transition={spring} />}
+            <span className="tab-label">{t.label}</span>
             {data.stats && <span className="badge">{data.stats[t.stat]}</span>}
           </button>
         ))}
@@ -188,45 +192,49 @@ export default function Admin() {
         </div>
       )}
 
-      <div className="stack">
-        {data.messages.map((m) => (
-          <WhisperCard key={m.id} message={m} highlight={!m.readAt}>
-            {editing === m.id ? (
-              <ReplyEditor
-                initial={m.reply}
-                onCancel={() => setEditing(null)}
-                onSave={async (reply) => {
-                  await update(m.id, { reply });
-                  setEditing(null);
-                }}
-              />
-            ) : (
-              <div className="actions">
-                {m.isPublic && <span className="pill">Tampil di papan</span>}
-                <div className="row">
-                  {!m.readAt && (
-                    <button className="btn btn-ghost btn-sm" onClick={() => update(m.id, { read: true })}>
-                      Tandai dibaca
+      {/* Kartu baru (muat awal / ganti tab) naik pelan-pelan.
+          popLayout: kartu yang dihapus memudar, sisanya meluncur naik mengisi tempatnya. */}
+      <motion.div className="stack" variants={stagger(0.04)} initial="hidden" animate="show">
+        <AnimatePresence mode="popLayout" initial={false}>
+          {data.messages.map((m) => (
+            <WhisperCard key={m.id} message={m} highlight={!m.readAt}>
+              {editing === m.id ? (
+                <ReplyEditor
+                  initial={m.reply}
+                  onCancel={() => setEditing(null)}
+                  onSave={async (reply) => {
+                    await update(m.id, { reply });
+                    setEditing(null);
+                  }}
+                />
+              ) : (
+                <div className="actions">
+                  {m.isPublic && <span className="pill">Tampil di papan</span>}
+                  <div className="row">
+                    {!m.readAt && (
+                      <button className="btn btn-ghost btn-sm" onClick={() => update(m.id, { read: true })}>
+                        Tandai dibaca
+                      </button>
+                    )}
+                    <button className="btn btn-ghost btn-sm" onClick={() => setEditing(m.id)}>
+                      {m.reply ? 'Ubah balasan' : 'Balas'}
                     </button>
-                  )}
-                  <button className="btn btn-ghost btn-sm" onClick={() => setEditing(m.id)}>
-                    {m.reply ? 'Ubah balasan' : 'Balas'}
-                  </button>
-                  <button
-                    className="btn btn-ghost btn-sm"
-                    onClick={() => update(m.id, { isPublic: !m.isPublic })}
-                  >
-                    {m.isPublic ? 'Sembunyikan' : 'Tampilkan di papan'}
-                  </button>
-                  <button className="btn btn-danger btn-sm" onClick={() => remove(m)}>
-                    Hapus
-                  </button>
+                    <button
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => update(m.id, { isPublic: !m.isPublic })}
+                    >
+                      {m.isPublic ? 'Sembunyikan' : 'Tampilkan di papan'}
+                    </button>
+                    <button className="btn btn-danger btn-sm" onClick={() => remove(m)}>
+                      Hapus
+                    </button>
+                  </div>
                 </div>
-              </div>
-            )}
-          </WhisperCard>
-        ))}
-      </div>
+              )}
+            </WhisperCard>
+          ))}
+        </AnimatePresence>
+      </motion.div>
     </section>
   );
 }
