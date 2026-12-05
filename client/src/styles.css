@@ -901,3 +901,37 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
+/* ───────── Skeleton papan ───────── */
+.skeleton {
+  display: grid;
+  gap: 10px;
+}
+
+.sk-line {
+  display: block;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  animation: sk-breathe 1.6s ease-in-out infinite;
+}
+
+.sk-short {
+  width: 30%;
+}
+
+.sk-mid {
+  width: 70%;
+}
+
+@keyframes sk-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-line {
+    animation: none;
+  }
+}

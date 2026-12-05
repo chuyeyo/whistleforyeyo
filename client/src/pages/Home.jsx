@@ -12,14 +12,68 @@ const fadeUpLate = {
   show: { ...fadeUp.show, transition: { ...fadeUp.show.transition, delay: 0.24 } },
 };
 
+// Papan terakhir disimpan di browser, jadi kunjungan berikutnya langsung tampil
+// sementara versi terbaru diambil di belakang layar.
+const CACHE_KEY = 'wfy:board';
+
+function readCache() {
+  try {
+    const messages = JSON.parse(localStorage.getItem(CACHE_KEY));
+    return Array.isArray(messages) ? messages : null;
+  } catch {
+    return null;
+  }
+}
+
+// Request dimulai saat file ini dimuat, tidak menunggu React selesai menggambar.
+let boardRequest = api.board();
+boardRequest.catch(() => {}); // cegah peringatan "unhandled rejection"; error ditangani di useEffect
+
+function initialBoard() {
+  const cached = readCache();
+  return cached ? { status: 'ready', messages: cached } : { status: 'loading', messages: [] };
+}
+
+function BoardSkeleton() {
+  return (
+    <div className="stack" aria-hidden="true">
+      {[0, 1].map((i) => (
+        <div key={i} className="card skeleton">
+          <span className="sk-line sk-short" />
+          <span className="sk-line" />
+          <span className="sk-line sk-mid" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function Home() {
-  const [board, setBoard] = useState({ status: 'loading', messages: [] });
+  const [board, setBoard] = useState(initialBoard);
 
   useEffect(() => {
-    api
-      .board()
-      .then(({ messages }) => setBoard({ status: 'ready', messages }))
-      .catch(() => setBoard({ status: 'error', messages: [] }));
+    // Request awal hanya dipakai sekali; kunjungan berikutnya ke beranda ambil yang baru.
+    const request = boardRequest ?? api.board();
+    boardRequest = null;
+    let active = true;
+
+    request
+      .then(({ messages }) => {
+        if (!active) return;
+        setBoard({ status: 'ready', messages });
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify(messages));
+        } catch {
+          // Penyimpanan penuh atau diblokir: tidak masalah, cache hanya bonus.
+        }
+      })
+      .catch(() => {
+        if (active) setBoard((b) => (b.status === 'ready' ? b : { status: 'error', messages: [] }));
+      });
+
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
@@ -47,7 +101,7 @@ export default function Home() {
           <p className="muted">Dipilih dan dibalas langsung oleh {OWNER_NAME}.</p>
         </div>
 
-        {board.status === 'loading' && <p className="muted">Memuat…</p>}
+        {board.status === 'loading' && <BoardSkeleton />}
         {board.status === 'error' && <p className="error">Papan bisikan gagal dimuat.</p>}
         {board.status === 'ready' && board.messages.length === 0 && (
           <div className="empty">

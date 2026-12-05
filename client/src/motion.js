@@ -5,10 +5,10 @@ export const easeOut = [0.22, 1, 0.36, 1]; // easeOutExpo-ish
 
 export const spring = { type: 'spring', stiffness: 380, damping: 32, mass: 0.8 };
 
+// Hanya opacity: murah untuk GPU walau halamannya penuh elemen ber-blur.
 export const page = {
-  initial: { opacity: 0, y: 8 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.32, ease: easeOut } },
-  exit: { opacity: 0, y: -4, transition: { duration: 0.14, ease: easeOut } },
+  initial: { opacity: 0 },
+  animate: { opacity: 1, transition: { duration: 0.2, ease: easeOut } },
 };
 
 export const fadeUp = {

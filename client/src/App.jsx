@@ -1,4 +1,5 @@
-import { AnimatePresence, MotionConfig, motion } from 'motion/react';
+import { MotionConfig, motion } from 'motion/react';
+import { useLayoutEffect, useRef } from 'react';
 import { Link, Route, Routes, useLocation, useOutlet } from 'react-router';
 import Backdrop from './components/Backdrop.jsx';
 import { page } from './motion.js';
@@ -12,6 +13,16 @@ function Layout() {
   const { pathname } = useLocation();
   const outlet = useOutlet();
 
+  // Halaman pertama tidak perlu fade (isinya sudah punya animasi sendiri).
+  const mounted = useRef(false);
+  const isFirstPage = !mounted.current;
+
+  // Pindah halaman: lompat ke atas sebelum browser menggambar halaman baru.
+  useLayoutEffect(() => {
+    if (mounted.current) scrollToTop();
+    mounted.current = true;
+  }, [pathname]);
+
   return (
     <div className="shell">
       <Backdrop />
@@ -24,11 +35,11 @@ function Layout() {
         </Link>
       </header>
       <main>
-        <AnimatePresence mode="wait" initial={false} onExitComplete={scrollToTop}>
-          <motion.div key={pathname} variants={page} initial="initial" animate="animate" exit="exit">
-            {outlet}
-          </motion.div>
-        </AnimatePresence>
+        {/* Halaman baru langsung tampil dan cukup memudar masuk. Tidak menunggu halaman lama
+            keluar, dan tidak digeser: kartu ber-blur mahal digambar ulang kalau seluruh halaman bergerak. */}
+        <motion.div key={pathname} variants={page} initial={isFirstPage ? false : 'initial'} animate="animate">
+          {outlet}
+        </motion.div>
       </main>
       <footer className="footer">
         <p>Dibuat dengan rasa penasaran. Semua bisikan bersifat anonim.</p>

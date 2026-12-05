@@ -52,7 +52,10 @@ router.post('/messages', sendLimiter, globalSendLimiter, async (req, res) => {
 });
 
 // Papan bisikan publik (yang dipilih admin)
+// Disimpan di CDN Vercel: kebanyakan pengunjung dilayani dari cache tanpa menyentuh database.
+// Setelah 15 detik, pengunjung berikutnya tetap dapat versi cache dan Vercel memperbaruinya diam-diam.
 router.get('/board', async (req, res) => {
+  res.set('Cache-Control', 'public, max-age=0, s-maxage=15, stale-while-revalidate=86400');
   const rows = await db.all(SELECT_BOARD);
   res.json({ messages: rows.map(toPublicMessage) });
 });
