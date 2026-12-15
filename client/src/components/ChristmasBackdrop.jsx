@@ -1,10 +1,5 @@
-// Latar musim natal: langit malam musim dingin, bulan, untaian lampu,
-// hutan cemara di cakrawala, tumpukan salju, dan salju turun.
-// Menggantikan latar blue hour (awan kasumi, bulan bergaris, grid) selama musim natal.
 import Snowfall from './Snowfall.jsx';
 
-// ── Untaian lampu ────────────────────────────────────────────
-// Kabel melengkung di beberapa titik gantung; bola lampu disebar di sepanjang lengkungan.
 const GARLAND_W = 1200;
 const SPANS = 5; // jumlah lengkungan
 const SAG = 16; // seberapa dalam kabel melengkung (dangkal, supaya tidak menabrak logo)
@@ -48,8 +43,6 @@ function Garland() {
   );
 }
 
-// ── Hutan cemara ─────────────────────────────────────────────
-// Pohon = tiga segitiga bertumpuk. Posisi tetap (bukan acak) supaya tidak berubah tiap render.
 function treePath(x, base, h) {
   const w = h * 0.42;
   const tiers = [
@@ -66,7 +59,7 @@ function treePath(x, base, h) {
     .join('');
 }
 
-// [x, tinggi] dalam koordinat viewBox 1200 × 220. Tengah dibiarkan lebih rendah untuk bulan.
+// [x, tinggi] di viewBox 1200 × 220
 const FAR_TREES = [
   [20, 90], [70, 120], [120, 96], [175, 130], [230, 100], [290, 118], [350, 92], [420, 84],
   [500, 70], [600, 64], [700, 72], [780, 86], [850, 98], [910, 124], [965, 104], [1020, 134],
@@ -81,7 +74,6 @@ function Forest() {
     <svg className="forest" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice">
       <path className="forest-far" d={FAR_TREES.map(([x, h]) => treePath(x, 200, h)).join(' ')} />
       <path className="forest-near" d={NEAR_TREES.map(([x, h]) => treePath(x, 214, h)).join(' ')} />
-      {/* tumpukan salju di depan pohon */}
       <path
         className="forest-snow-back"
         d="M0 196 C120 178 240 188 360 192 S600 176 720 186 S960 198 1080 186 S1170 182 1200 184 V220 H0 Z"

@@ -1,10 +1,5 @@
 import { useEffect, useRef } from 'react';
 
-// Butiran salju di satu <canvas>. Dibuat hemat:
-// - Bentuk butiran digambar sekali ke kanvas kecil, lalu tinggal "dicap" (drawImage).
-// - Berhenti saat tab tidak dilihat.
-// - Kalau pengguna minta reduced motion, salju digambar sekali saja dan diam.
-
 const SPRITE = 48; // resolusi gambar satu butiran
 
 function makeSprite(core, edge) {
@@ -51,7 +46,6 @@ export default function Snowfall() {
     const canvas = ref.current;
     const ctx = canvas.getContext('2d');
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const dark = window.matchMedia('(prefers-color-scheme: dark)');
 
     let w = 0;
     let h = 0;
@@ -73,7 +67,6 @@ export default function Snowfall() {
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Jumlah butiran mengikuti luas layar: HP sekitar 40, laptop sekitar 110.
       const count = Math.round(Math.min(130, Math.max(35, (w * h) / 13000)));
       while (flakes.length < count) flakes.push(makeFlake(w, h, true));
       flakes.length = count;
@@ -130,13 +123,13 @@ export default function Snowfall() {
 
     window.addEventListener('resize', onResize);
     document.addEventListener('visibilitychange', onVisibility);
-    dark.addEventListener('change', onScheme);
+    window.addEventListener('wfy:theme', onScheme);
 
     return () => {
       stop();
       window.removeEventListener('resize', onResize);
       document.removeEventListener('visibilitychange', onVisibility);
-      dark.removeEventListener('change', onScheme);
+      window.removeEventListener('wfy:theme', onScheme);
     };
   }, []);
 

@@ -1,11 +1,7 @@
-// Preset animasi bersama. Prinsipnya: gerakan kecil (8–12px), cepat (≤0,35 dtk),
-// dan satu kurva yang sama di mana-mana supaya terasa tenang dan konsisten.
-
 export const easeOut = [0.22, 1, 0.36, 1]; // easeOutExpo-ish
 
 export const spring = { type: 'spring', stiffness: 380, damping: 32, mass: 0.8 };
 
-// Hanya opacity: murah untuk GPU walau halamannya penuh elemen ber-blur.
 export const page = {
   initial: { opacity: 0 },
   animate: { opacity: 1, transition: { duration: 0.2, ease: easeOut } },
@@ -21,7 +17,6 @@ export const stagger = (each = 0.06, start = 0.04) => ({
   show: { transition: { staggerChildren: each, delayChildren: start } },
 });
 
-// Kartu dalam daftar: masuk naik sedikit, keluar menyusut lalu hilang.
 export const card = {
   hidden: { opacity: 0, y: 10 },
   show: { opacity: 1, y: 0, transition: { duration: 0.32, ease: easeOut } },

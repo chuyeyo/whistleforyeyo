@@ -3,16 +3,12 @@
   /* Blue hour — terang: langit pagi yang pucat dan tenang */
   --bg: #eef3fa;
   --bg-gradient: linear-gradient(180deg, #f4f7fc 0%, #e6edf7 35%, #d8e3f3 65%, #cbd8ef 85%, #c2cfeb 100%);
-  --sun-top: #ffffff;
-  --sun-bottom: #d6e1f2;
-  --sun-opacity: 0.85;
-  --grid-line: rgb(47 99 176 / 0.14);
   --cloud-fill: #ffffff;
   --cloud-opacity: 0.85;
 
-  --surface: rgb(255 255 255 / 0.84);
-  --surface-2: rgb(238 243 250 / 0.92);
-  --field: #fbfcfe;
+  --surface: #ffffff;
+  --surface-2: #f3f6fb;
+  --field: #ffffff;
   --ink: #17223a;
   --muted: #5a6886;
   --line: rgb(47 99 176 / 0.15);
@@ -21,50 +17,43 @@
   --accent-ink: #ffffff;
   --accent-soft: #e4ecf8;
   --accent-2: #6a7cc0;
-  --title-gradient: linear-gradient(90deg, #2f63b0, #5f86d4 55%, #c98c74);
   --danger: #c0392b;
   --danger-soft: #fbeaea;
   --focus: rgb(47 99 176 / 0.35);
 
-  --radius: 18px;
-  --radius-sm: 10px;
-  --shadow: 0 1px 2px rgb(23 34 58 / 0.05), 0 12px 32px rgb(40 70 120 / 0.1);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --shadow: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.05);
 
-  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font: 'Nunito Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    /* Blue hour — gelap: malam yang tenang, bulan pucat di cakrawala */
-    --bg: #0c1222;
-    --bg-gradient: linear-gradient(180deg, #0a0f1d 0%, #0f1830 35%, #152443 65%, #1c3052 85%, #243b62 100%);
-    --sun-top: #eef3ff;
-    --sun-bottom: #9fb4da;
-    --sun-opacity: 0.55;
-    --grid-line: rgb(143 180 255 / 0.16);
-    --cloud-fill: #7896cd;
-    --cloud-opacity: 0.18;
+/* Tema dipilih lewat tombol (atau ikut OS), lihat public/theme.js */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* Blue hour — gelap */
+  --bg: #0c1222;
+  --bg-gradient: linear-gradient(180deg, #0a0f1d 0%, #0f1830 35%, #152443 65%, #1c3052 85%, #243b62 100%);
+  --cloud-fill: #7896cd;
+  --cloud-opacity: 0.18;
 
-    --surface: rgb(15 23 44 / 0.84);
-    --surface-2: rgb(27 39 68 / 0.88);
-    --field: #0b1222;
-    --ink: #e6ecf8;
-    --muted: #9cabc8;
-    --line: rgb(160 190 255 / 0.14);
-    --accent: #8fb4f5;
-    --accent-hover: #a9c5f8;
-    --accent-ink: #0b1424;
-    --accent-soft: rgb(143 180 245 / 0.12);
-    --accent-2: #a9b6e6;
-    --title-gradient: linear-gradient(90deg, #9fc0f7, #c3d2f7 55%, #ebc0a8);
-    --danger: #f08a80;
-    --danger-soft: rgb(240 138 128 / 0.12);
-    --focus: rgb(143 180 245 / 0.4);
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.3);
-  }
+  --surface: #111a2e;
+  --surface-2: #18233b;
+  --field: #0d1527;
+  --ink: #e6ecf8;
+  --muted: #9cabc8;
+  --line: rgb(160 190 255 / 0.14);
+  --accent: #8fb4f5;
+  --accent-hover: #a9c5f8;
+  --accent-ink: #0b1424;
+  --accent-soft: rgb(143 180 245 / 0.12);
+  --accent-2: #a9b6e6;
+  --danger: #f08a80;
+  --danger-soft: rgb(240 138 128 / 0.12);
+  --focus: rgb(143 180 245 / 0.4);
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.25), 0 1px 3px rgb(0 0 0 / 0.2);
 }
 
 /* ───────── Base ───────── */
@@ -82,41 +71,40 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.6 var(--font-body);
+  font: 15px/1.6 var(--font);
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   margin: 0;
 }
 
 h1 {
-  font-size: clamp(2rem, 6vw, 3rem);
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
 }
 
 h1 em,
-h2 em,
-.brand em {
-  font-style: italic;
-  font-weight: 500;
+h2 em {
+  font-style: normal;
   color: var(--accent);
-  background: var(--title-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  padding-right: 0.08em; /* italic tidak terpotong */
 }
 
-/* ───────── Retro backdrop ───────── */
+/* ───────── Latar ───────── */
 .backdrop {
   position: fixed;
   inset: 0;
@@ -124,44 +112,6 @@ h2 em,
   overflow: hidden;
   pointer-events: none;
   background: var(--bg-gradient);
-}
-
-.backdrop-sun {
-  position: absolute;
-  left: 50%;
-  bottom: 22vh;
-  width: min(78vw, 520px);
-  aspect-ratio: 1;
-  translate: -50% 50%;
-  border-radius: 50%;
-  background: linear-gradient(180deg, var(--sun-top), var(--sun-bottom));
-  opacity: var(--sun-opacity);
-  filter: blur(0.5px);
-  /* garis-garis khas matahari synthwave */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0 48%,
-    transparent 48% 51%,
-    #000 51% 59%,
-    transparent 59% 63%,
-    #000 63% 70%,
-    transparent 70% 75%,
-    #000 75% 81%,
-    transparent 81% 87%,
-    #000 87% 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0 48%,
-    transparent 48% 51%,
-    #000 51% 59%,
-    transparent 59% 63%,
-    #000 63% 70%,
-    transparent 70% 75%,
-    #000 75% 81%,
-    transparent 81% 87%,
-    #000 87% 100%
-  );
 }
 
 /* Awan kasumi, mengayun pelan ke kanan-kiri */
@@ -208,44 +158,6 @@ h2 em,
 
 @media (prefers-reduced-motion: reduce) {
   .cloud {
-    animation: none;
-  }
-}
-
-.backdrop-grid {
-  position: absolute;
-  left: -50%;
-  right: -50%;
-  bottom: 0;
-  height: 24vh;
-  background-image:
-    linear-gradient(var(--grid-line) 1.5px, transparent 1.5px),
-    linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px);
-  background-size: 56px 56px;
-  transform: perspective(260px) rotateX(58deg);
-  transform-origin: bottom;
-  -webkit-mask-image: linear-gradient(to top, #000 35%, transparent);
-  mask-image: linear-gradient(to top, #000 35%, transparent);
-  animation: grid-roll 14s linear infinite;
-}
-
-.backdrop-grid::before {
-  /* garis cakrawala */
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: var(--grid-line);
-}
-
-@keyframes grid-roll {
-  to {
-    background-position: 0 56px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .backdrop-grid {
     animation: none;
   }
 }
@@ -315,9 +227,9 @@ main {
   gap: 10px;
   color: var(--ink);
   text-decoration: none;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.125rem;
+  font-weight: 800;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
 }
 
 .brand img {
@@ -325,7 +237,7 @@ main {
 }
 
 .brand em {
-  font-weight: 500;
+  font-style: normal;
   color: var(--accent);
 }
 
@@ -362,22 +274,20 @@ main {
 
 /* ───────── Hero ───────── */
 .hero {
-  padding: 32px 0 28px;
+  padding: 28px 0 24px;
   display: grid;
-  gap: 14px;
-}
-
-.eyebrow {
-  font-family: var(--font-display);
-  font-style: italic;
-  color: var(--accent-2);
-  font-size: 1.125rem;
+  gap: 10px;
 }
 
 .lede {
   color: var(--muted);
-  font-size: 1.0625rem;
   max-width: 52ch;
+}
+
+.season-note {
+  color: var(--accent-2);
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .section-head {
@@ -387,7 +297,7 @@ main {
 }
 
 .board {
-  margin-top: 56px;
+  margin-top: 48px;
 }
 
 /* ───────── Card ───────── */
@@ -397,8 +307,6 @@ main {
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 20px;
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
-  backdrop-filter: blur(14px) saturate(1.2);
 }
 
 /* ───────── Form ───────── */
@@ -416,8 +324,8 @@ form.card {
 }
 
 .label {
-  font-weight: 600;
-  font-size: 0.925rem;
+  font-weight: 700;
+  font-size: 0.8125rem;
 }
 
 .label .muted {
@@ -434,8 +342,13 @@ textarea {
   background: var(--field);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  transition: border-color 0.15s;
+  padding: 10px 14px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
 }
 
 textarea {
@@ -447,7 +360,7 @@ input:focus,
 textarea:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--focus);
+  box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .counter {
@@ -474,14 +387,14 @@ textarea:focus {
 /* ───────── Buttons ───────── */
 .btn {
   font: inherit;
-  font-weight: 600;
-  font-size: 0.95rem;
+  font-weight: 700;
+  font-size: 0.875rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
@@ -495,7 +408,7 @@ textarea:focus {
 }
 
 .btn:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: scale(0.98);
 }
 
 .btn:disabled {
@@ -516,6 +429,14 @@ textarea:focus {
 
 .btn-ghost {
   background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--surface-2);
+  color: var(--ink);
 }
 
 .btn-danger {
@@ -531,7 +452,6 @@ textarea:focus {
 .btn-dashed {
   background: transparent;
   border-style: dashed;
-  border-radius: var(--radius-sm);
   justify-content: flex-start;
   padding: 14px 16px;
   width: 100%;
@@ -542,13 +462,14 @@ textarea:focus {
 }
 
 .btn-sm {
-  padding: 6px 12px;
-  font-size: 0.85rem;
+  padding: 6px 10px;
+  font-size: 0.8125rem;
+  border-radius: 10px;
 }
 
 .btn-block {
   width: 100%;
-  padding: 14px 16px;
+  padding: 12px 16px;
 }
 
 /* ───────── Song ───────── */
@@ -587,7 +508,8 @@ textarea:focus {
   border: 0;
   background: rgb(0 0 0 / 0.35);
   color: #fff;
-  font-size: 0.9rem;
+  display: grid;
+  place-items: center;
   cursor: pointer;
   opacity: 0;
   transition: opacity 0.15s;
@@ -661,7 +583,6 @@ textarea:focus {
 
 .whisper.is-unread {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), var(--shadow);
 }
 
 .whisper-head {
@@ -678,9 +599,8 @@ textarea:focus {
 }
 
 .whisper-body {
-  font-family: var(--font-display);
-  font-size: 1.1875rem;
-  line-height: 1.5;
+  font-size: 1.0625rem;
+  line-height: 1.6;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -695,7 +615,7 @@ textarea:focus {
 }
 
 .reply-label {
-  font-size: 0.8rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   color: var(--accent);
   text-transform: uppercase;
@@ -827,22 +747,26 @@ textarea:focus {
 
 .tabs {
   display: flex;
-  gap: 6px;
+  gap: 4px;
   overflow-x: auto;
   margin-bottom: 20px;
-  padding-bottom: 2px;
+  padding: 4px;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
 }
 
 .tab {
   font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 0;
   background: transparent;
   color: var(--muted);
   cursor: pointer;
@@ -855,16 +779,16 @@ textarea:focus {
 }
 
 .tab.is-active {
-  border-color: var(--ink);
-  color: var(--bg);
+  color: var(--ink);
 }
 
 /* Latar tab aktif: satu elemen yang meluncur antar tab (layoutId di Admin.jsx). */
 .tab-pill {
   position: absolute;
-  inset: -1px;
+  inset: 0;
   border-radius: inherit;
-  background: var(--ink);
+  background: var(--surface);
+  box-shadow: var(--shadow);
   z-index: 0;
 }
 
@@ -875,11 +799,11 @@ textarea:focus {
 }
 
 .badge {
-  font-size: 0.75rem;
-  min-width: 22px;
+  font-size: 0.6875rem;
+  min-width: 20px;
   padding: 0 6px;
   border-radius: 999px;
-  background: var(--surface-2);
+  background: var(--line);
   color: var(--ink);
 }
 
@@ -952,9 +876,9 @@ html.lenis body {
   /* Terang: senja bersalju, langit krem ke hijau pucat */
   --bg: #f5f2ea;
   --bg-gradient: linear-gradient(180deg, #fbf8f1 0%, #f2efe5 35%, #e5ebe2 65%, #d5e1d7 88%, #cddbd0 100%);
-  --surface: rgb(255 255 252 / 0.86);
-  --surface-2: rgb(240 238 229 / 0.92);
-  --field: #fffdf8;
+  --surface: #fffefb;
+  --surface-2: #f1efe7;
+  --field: #fffefb;
   --ink: #1f2a24;
   --muted: #5c6a62;
   --line: rgb(47 90 70 / 0.16);
@@ -963,9 +887,7 @@ html.lenis body {
   --accent-ink: #ffffff;
   --accent-soft: #e2ede5;
   --accent-2: #a8434f;
-  --title-gradient: linear-gradient(90deg, #2f6b4f, #4f8a64 45%, #b04a5a);
   --focus: rgb(47 107 79 / 0.35);
-  --shadow: 0 1px 2px rgb(31 42 36 / 0.05), 0 12px 32px rgb(47 80 60 / 0.1);
 
   --snow: 170 186 180; /* di langit terang, salju putih tak terlihat: abu kehijauan lembut */
   --snow-edge: 170 186 180;
@@ -982,45 +904,41 @@ html.lenis body {
   --bulb-cap: #8c8c80;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --cranberry: #d9788a;
-    --hat-trim: #f3f1ea;
-  }
+:root[data-theme="dark"] {
+  --cranberry: #d9788a;
+  --hat-trim: #f3f1ea;
+}
 
-  [data-season="natal"] {
-    /* Gelap: malam hutan cemara */
-    --bg: #0b1512;
-    --bg-gradient: linear-gradient(180deg, #08100d 0%, #0c1915 35%, #11241d 65%, #183026 88%, #1c3a2d 100%);
-    --surface: rgb(13 25 21 / 0.84);
-    --surface-2: rgb(24 40 34 / 0.88);
-    --field: #0a1411;
-    --ink: #e8efe9;
-    --muted: #a2b4a9;
-    --line: rgb(170 220 190 / 0.14);
-    --accent: #8fcaa3;
-    --accent-hover: #a8d8b8;
-    --accent-ink: #0a1912;
-    --accent-soft: rgb(143 202 163 / 0.12);
-    --accent-2: #e28b97;
-    --title-gradient: linear-gradient(90deg, #8fcaa3, #c4e2cd 45%, #e28b97);
-    --focus: rgb(143 202 163 / 0.4);
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px rgb(0 0 0 / 0.3);
+:root[data-theme="dark"][data-season="natal"] {
+  /* Gelap: malam hutan cemara */
+  --bg: #0b1512;
+  --bg-gradient: linear-gradient(180deg, #08100d 0%, #0c1915 35%, #11241d 65%, #183026 88%, #1c3a2d 100%);
+  --surface: #0f1c17;
+  --surface-2: #172821;
+  --field: #0c1713;
+  --ink: #e8efe9;
+  --muted: #a2b4a9;
+  --line: rgb(170 220 190 / 0.14);
+  --accent: #8fcaa3;
+  --accent-hover: #a8d8b8;
+  --accent-ink: #0a1912;
+  --accent-soft: rgb(143 202 163 / 0.12);
+  --accent-2: #e28b97;
+  --focus: rgb(143 202 163 / 0.4);
 
-    --snow: 238 244 240;
-    --snow-edge: 210 232 220;
-    --moon: #f4f1e6;
-    --moon-glow: rgb(244 241 230 / 0.18);
-    --tree-far: rgb(28 58 45 / 0.9);
-    --tree-near: #07100c;
-    --ground-back: #1f3329;
-    --ground: #2f463b; /* salju di bawah cahaya bulan: padat, tidak tembus pandang */
-    --wire: rgb(200 220 210 / 0.35);
-    --bulb-red: #ef7f8e;
-    --bulb-green: #7fd19f;
-    --bulb-gold: #f2c96b;
-    --bulb-cap: #5c665f;
-  }
+  --snow: 238 244 240;
+  --snow-edge: 210 232 220;
+  --moon: #f4f1e6;
+  --moon-glow: rgb(244 241 230 / 0.18);
+  --tree-far: rgb(28 58 45 / 0.9);
+  --tree-near: #07100c;
+  --ground-back: #1f3329;
+  --ground: #2f463b; /* salju di bawah cahaya bulan: padat, tidak tembus pandang */
+  --wire: rgb(200 220 210 / 0.35);
+  --bulb-red: #ef7f8e;
+  --bulb-green: #7fd19f;
+  --bulb-gold: #f2c96b;
+  --bulb-cap: #5c665f;
 }
 
 /* Beri ruang untuk untaian lampu di atas topbar */
@@ -1172,22 +1090,20 @@ html.lenis body {
   fill: var(--hat-trim);
 }
 
-/* Tombol nyala/mati salju */
+/* Tombol musik & salju */
 .snow-toggle {
   font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  font-weight: 700;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
+  padding: 7px 10px;
+  border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--muted);
   cursor: pointer;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
   transition: color 0.15s, border-color 0.15s;
 }
 
@@ -1197,6 +1113,8 @@ html.lenis body {
 
 .snow-toggle[aria-pressed="true"] {
   color: var(--accent);
+  border-color: transparent;
+  background: var(--accent-soft);
 }
 
 .snow-toggle:focus-visible {
@@ -1210,7 +1128,28 @@ html.lenis body {
   }
 }
 
-.season-controls {
+.topbar-actions {
   display: flex;
   gap: 8px;
+  margin-left: auto;
+}
+
+.theme-toggle {
+  width: 36px;
+  height: 34px;
+  padding: 0;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.theme-icon {
+  display: grid;
+  place-items: center;
+}
+
+/* Ganti tema: lingkaran tema baru melebar dari tombol (lihat ThemeToggle.jsx) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }

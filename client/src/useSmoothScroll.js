@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 
 let lenis = null;
 
-/** Scroll berinersia ala Lenis. Mati otomatis kalau pengguna memilih reduced motion. */
 export function useSmoothScroll() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
@@ -24,7 +23,6 @@ export function useSmoothScroll() {
   }, []);
 }
 
-/** Lompat ke atas tanpa animasi (dipakai saat halaman lama selesai memudar). */
 export function scrollToTop() {
   if (lenis) lenis.scrollTo(0, { immediate: true });
   else window.scrollTo(0, 0);

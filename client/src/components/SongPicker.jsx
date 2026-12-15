@@ -1,3 +1,4 @@
+import { Music } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import SongCard from './SongCard.jsx';
@@ -45,7 +46,7 @@ export default function SongPicker({ value, onChange }) {
   if (!open) {
     return (
       <button type="button" className="btn btn-dashed" onClick={() => setOpen(true)}>
-        ♪ Selipkan lagu <span className="muted">(opsional)</span>
+        <Music size={16} aria-hidden="true" /> Selipin lagu <span className="muted">(opsional)</span>
       </button>
     );
   }
@@ -77,7 +78,7 @@ export default function SongPicker({ value, onChange }) {
         {state.status === 'loading' && <p className="muted small">Mencari…</p>}
         {state.status === 'error' && <p className="error small">{state.error}</p>}
         {state.status === 'done' && state.songs.length === 0 && (
-          <p className="muted small">Tidak ketemu. Coba kata kunci lain.</p>
+          <p className="muted small">Nggak ketemu. Coba kata lain.</p>
         )}
         {state.songs.map((song) => (
           <SongCard

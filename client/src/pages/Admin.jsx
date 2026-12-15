@@ -1,3 +1,4 @@
+import { Check, Share2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
@@ -49,12 +50,11 @@ function ShareLink() {
   const url = window.location.origin;
 
   async function share() {
-    // Di HP: buka menu share bawaan (WhatsApp, IG, dll).
     if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
       try {
         await navigator.share({
           title: 'whistleforyeyo',
-          text: `Psst… bisikkan sesuatu ke ${OWNER_NAME}, tanpa nama 🤫`,
+          text: `Kirim pesan anonim ke ${OWNER_NAME} di sini:`,
           url,
         });
         return;
@@ -62,7 +62,6 @@ function ShareLink() {
         if (err.name === 'AbortError') return; // pengguna menutup menu share
       }
     }
-    // Di laptop: salin ke clipboard.
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -75,11 +74,19 @@ function ShareLink() {
   return (
     <div className="card share">
       <div className="share-text">
-        <strong>Link bisikanmu</strong>
+        <strong>Link kamu</strong>
         <code>{url}</code>
       </div>
       <button type="button" className="btn btn-primary btn-sm" onClick={share}>
-        {copied ? 'Tersalin ✓' : 'Bagikan link'}
+        {copied ? (
+          <>
+            <Check size={16} aria-hidden="true" /> Tersalin
+          </>
+        ) : (
+          <>
+            <Share2 size={16} aria-hidden="true" /> Bagikan
+          </>
+        )}
       </button>
     </div>
   );
@@ -141,8 +148,7 @@ export default function Admin() {
     <section>
       <div className="admin-head">
         <div>
-          <p className="eyebrow">telinga {OWNER_NAME.toLowerCase()}</p>
-          <h1>Kotak bisikan</h1>
+          <h1>Kotak masuk</h1>
         </div>
         <div className="row">
           <button
@@ -170,7 +176,6 @@ export default function Admin() {
             className={`tab ${filter === t.key ? 'is-active' : ''}`}
             onClick={() => setFilter(t.key)}
           >
-            {/* Satu "pil" yang meluncur ke tab aktif, bukan berganti warna mendadak. */}
             {filter === t.key && <motion.span layoutId="tab-pill" className="tab-pill" transition={spring} />}
             <span className="tab-label">{t.label}</span>
             {data.stats && <span className="badge">{data.stats[t.stat]}</span>}
@@ -187,13 +192,11 @@ export default function Admin() {
       {data.status === 'error' && <p className="error">Gagal memuat bisikan.</p>}
       {data.status === 'ready' && data.messages.length === 0 && (
         <div className="empty">
-          <p>Sepi di sini.</p>
-          <p className="muted">Bagikan link-mu supaya orang mulai berbisik.</p>
+          <p>Masih kosong.</p>
+          <p className="muted">Bagiin link-mu biar ada yang mulai kirim.</p>
         </div>
       )}
 
-      {/* Kartu baru (muat awal / ganti tab) naik pelan-pelan.
-          popLayout: kartu yang dihapus memudar, sisanya meluncur naik mengisi tempatnya. */}
       <motion.div className="stack" variants={stagger(0.04)} initial="hidden" animate="show">
         <AnimatePresence mode="popLayout" initial={false}>
           {data.messages.map((m) => (

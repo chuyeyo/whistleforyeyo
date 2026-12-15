@@ -1,9 +1,9 @@
+import { Music, Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 
 // Hanya satu preview yang boleh berbunyi dalam satu waktu.
 let nowPlaying = null;
 
-// Musik latar natal dinyalakan: preview yang sedang berbunyi berhenti.
 window.addEventListener('wfy:music-play', () => nowPlaying?.pause());
 
 export default function SongCard({ song, action }) {
@@ -36,7 +36,7 @@ export default function SongCard({ song, action }) {
   return (
     <div className="song">
       <div className="song-art">
-        {song.artwork ? <img src={song.artwork} alt="" loading="lazy" /> : <span aria-hidden>♪</span>}
+        {song.artwork ? <img src={song.artwork} alt="" loading="lazy" /> : <Music size={20} aria-hidden="true" />}
         {song.previewUrl && (
           <button
             type="button"
@@ -44,7 +44,7 @@ export default function SongCard({ song, action }) {
             onClick={toggle}
             aria-label={playing ? `Jeda ${song.title}` : `Putar cuplikan ${song.title}`}
           >
-            {playing ? '❚❚' : '▶'}
+            {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
           </button>
         )}
       </div>

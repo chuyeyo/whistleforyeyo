@@ -6,7 +6,6 @@ import { fullDate, timeAgo } from '../time.js';
 import SongCard from './SongCard.jsx';
 
 // forwardRef supaya AnimatePresence mode="popLayout" bisa mengukur kartu yang keluar.
-// Variants diwarisi dari induk (hidden → show), jadi kartu ikut efek bergantian.
 const WhisperCard = forwardRef(function WhisperCard({ message, children, highlight = false }, ref) {
   return (
     <motion.article

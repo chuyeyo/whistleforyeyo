@@ -1,12 +1,10 @@
-// Kotak musik "Silent Night" (Franz Gruber, 1818 — domain publik), dibunyikan langsung
-// dengan Web Audio. Tanpa file audio: setiap nada dibuat dari beberapa gelombang sinus.
+// Silent Night (Franz Gruber, 1818) sudah domain publik.
 
 const EIGHTH = 0.25; // detik per ketukan 1/8 (birama 6/8, tempo tenang)
 const BAR = 6; // 6 ketukan 1/8 per birama
 const LOOP_REST_BARS = 2; // jeda sebelum lagu diulang
 
-// Melodi: [nada MIDI, panjang dalam ketukan 1/8]. Ditulis di C mayor, lalu dinaikkan
-// satu oktaf supaya terdengar seperti kotak musik.
+// [nada MIDI, panjang dalam ketukan 1/8], C mayor
 // prettier-ignore
 const MELODY = [
   [67, 3], [69, 1], [67, 2], [64, 6],             // Si-lent night
@@ -23,7 +21,7 @@ const MELODY = [
   [60, 12],                                       // peace
 ];
 
-// Akar akor per birama (bass lembut: akar di ketukan 1, kwint di ketukan 4).
+// akar akor per birama
 const C = 48;
 const G = 43;
 const F = 41;
@@ -32,7 +30,6 @@ const BASS = [C, C, C, C, G, G, C, C, F, F, C, C, F, F, C, C, G, G, C, C, C, G, 
 const MELODY_UP = 12;
 const midiToHz = (m) => 440 * 2 ** ((m - 69) / 12);
 
-// Satu "denting": nada dasar + nada atas yang cepat hilang, seperti lidah logam kotak musik.
 function pluck(ctx, out, midi, time, volume) {
   const f = midiToHz(midi);
   const partials = [
@@ -54,7 +51,6 @@ function pluck(ctx, out, midi, time, volume) {
   }
 }
 
-// Gema ruangan sederhana: derau yang meluruh, dipakai sebagai impulse response.
 function makeReverb(ctx, seconds = 2.2) {
   const length = Math.round(ctx.sampleRate * seconds);
   const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
@@ -67,7 +63,6 @@ function makeReverb(ctx, seconds = 2.2) {
   return node;
 }
 
-// Jadwal satu putaran lagu: daftar [waktu mulai (ketukan), nada, volume].
 function buildScore() {
   const notes = [];
   let beat = 0;
@@ -110,8 +105,7 @@ export function createMusicBox() {
   let index = 0;
   let timer = 0;
 
-  // Penjadwal "lookahead": tiap 100 md, jadwalkan nada yang jatuh di 0,4 detik ke depan.
-  // Jamnya jam audio, jadi tempo tetap stabil walau JavaScript sedang sibuk.
+  // Jadwalkan pakai jam audio, bukan setInterval, supaya tempo tidak goyah.
   const schedule = () => {
     const horizon = ctx.currentTime + 0.4;
     for (;;) {

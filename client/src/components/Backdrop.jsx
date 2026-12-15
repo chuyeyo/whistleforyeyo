@@ -1,11 +1,6 @@
-// Latar "blue hour": gradien langit, bulan bergaris, awan kasumi (霞), dan grid.
-// Saat musim natal, seluruh latar diganti ChristmasBackdrop.
 import { IS_CHRISTMAS } from '../season.js';
 import ChristmasBackdrop from './ChristmasBackdrop.jsx';
 
-// ── Awan kasumi ──────────────────────────────────────────────
-// Motif kabut tradisional Jepang: batang horizontal berujung bulat yang
-// bertumpuk, disambung "leher" dengan lekukan setengah lingkaran.
 const H = 10; // tebal batang
 const G = 10; // jarak antar batang
 const R = G / 2; // jari-jari lekukan
@@ -63,7 +58,6 @@ export default function Backdrop({ snow = false }) {
 
   return (
     <div className="backdrop" aria-hidden="true">
-      <div className="backdrop-sun" />
       {CLOUDS.map((c, i) => (
         <div
           key={i}
@@ -80,7 +74,6 @@ export default function Backdrop({ snow = false }) {
           <Kasumi shape={c.shape} />
         </div>
       ))}
-      <div className="backdrop-grid" />
     </div>
   );
 }

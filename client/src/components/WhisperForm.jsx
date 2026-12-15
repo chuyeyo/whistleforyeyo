@@ -19,7 +19,7 @@ export default function WhisperForm() {
   async function handleSubmit(e) {
     e.preventDefault();
     if (!form.body.trim()) {
-      setError('Tulis dulu bisikanmu ya.');
+      setError('Pesannya masih kosong.');
       return;
     }
     setStatus('sending');
@@ -39,7 +39,6 @@ export default function WhisperForm() {
     }
   }
 
-  // Form dan kartu "terkirim" saling bergantian dengan fade halus.
   return (
     <AnimatePresence mode="wait" initial={false}>
       {status === 'sent' ? (
@@ -49,12 +48,12 @@ export default function WhisperForm() {
             <span />
             <span />
           </div>
-          <h2>Bisikanmu sudah sampai.</h2>
+          <h2>Udah sampai.</h2>
           <p className="muted">
-            {OWNER_NAME} akan membacanya. Kalau dibalas, bisikanmu bisa muncul di papan di bawah.
+            {OWNER_NAME} bakal baca. Kalau dibalas, pesanmu bisa nongol di bawah.
           </p>
           <button type="button" className="btn" onClick={() => setStatus('idle')}>
-            Bisikkan lagi
+            Kirim lagi
           </button>
         </motion.div>
       ) : (
@@ -66,11 +65,11 @@ export default function WhisperForm() {
           {...swapProps}
         >
           <label className="field">
-            <span className="label">Bisikanmu</span>
+            <span className="label">Pesan</span>
             <textarea
               rows={5}
               maxLength={LIMITS.body}
-              placeholder={`Psst… ${OWNER_NAME}, sebenarnya aku…`}
+              placeholder={`Jadi gini, ${OWNER_NAME}…`}
               value={form.body}
               onChange={(e) => set('body')(e.target.value)}
               required
@@ -80,7 +79,7 @@ export default function WhisperForm() {
 
           <label className="field">
             <span className="label">
-              Nama <span className="muted">(boleh dikosongkan)</span>
+              Nama <span className="muted">(kosongin aja kalau mau anonim)</span>
             </span>
             <input
               type="text"
@@ -128,7 +127,7 @@ export default function WhisperForm() {
             disabled={status === 'sending'}
             whileTap={{ scale: 0.98 }}
           >
-            {status === 'sending' ? 'Membisikkan…' : `Bisikkan ke ${OWNER_NAME}`}
+            {status === 'sending' ? 'Mengirim…' : `Kirim ke ${OWNER_NAME}`}
           </motion.button>
         </motion.form>
       )}

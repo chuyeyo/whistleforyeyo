@@ -1,7 +1,9 @@
+import { Music, Snowflake } from 'lucide-react';
 import { MotionConfig, motion } from 'motion/react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Route, Routes, useLocation, useOutlet } from 'react-router';
 import Backdrop from './components/Backdrop.jsx';
+import ThemeToggle from './components/ThemeToggle.jsx';
 import { page } from './motion.js';
 import { createMusicBox } from './musicbox.js';
 import Admin from './pages/Admin.jsx';
@@ -10,7 +12,6 @@ import Home from './pages/Home.jsx';
 import { IS_CHRISTMAS, loadSnowPref, saveSnowPref } from './season.js';
 import { scrollToTop, useSmoothScroll } from './useSmoothScroll.js';
 
-// Topi Santa mungil yang bertengger miring di kepala burung (musim natal).
 function SantaHat() {
   return (
     <svg className="santa-hat" viewBox="0 0 24 20" aria-hidden="true">
@@ -26,11 +27,9 @@ function Layout() {
   const { pathname } = useLocation();
   const outlet = useOutlet();
 
-  // Halaman pertama tidak perlu fade (isinya sudah punya animasi sendiri).
   const mounted = useRef(false);
   const isFirstPage = !mounted.current;
 
-  // Pindah halaman: lompat ke atas sebelum browser menggambar halaman baru.
   useLayoutEffect(() => {
     if (mounted.current) scrollToTop();
     mounted.current = true;
@@ -44,8 +43,7 @@ function Layout() {
     });
   };
 
-  // Musik kotak musik: dibuat saat pertama diklik (browser hanya mengizinkan suara setelah klik).
-  // Sengaja tidak diingat antar kunjungan: musik tidak boleh tiba-tiba berbunyi.
+  // Sengaja tidak disimpan: musik tidak boleh bunyi sendiri saat halaman dibuka.
   const musicBox = useRef(null);
   const [music, setMusic] = useState(false);
   const toggleMusic = () => {
@@ -87,40 +85,41 @@ function Layout() {
             whistle<em>for</em>yeyo
           </span>
         </Link>
-        {IS_CHRISTMAS && (
-          <div className="season-controls">
-            <button
-              type="button"
-              className="snow-toggle"
-              onClick={toggleMusic}
-              aria-pressed={music}
-              title={music ? 'Hentikan musik' : 'Putar Silent Night versi kotak musik'}
-            >
-              <span aria-hidden="true">♪</span>
-              <span className="snow-toggle-text">{music ? 'Musik: nyala' : 'Musik: mati'}</span>
-            </button>
-            <button
-              type="button"
-              className="snow-toggle"
-              onClick={toggleSnow}
-              aria-pressed={snow}
-              title={snow ? 'Hentikan salju' : 'Turunkan salju'}
-            >
-              <span aria-hidden="true">❄</span>
-              <span className="snow-toggle-text">{snow ? 'Salju: nyala' : 'Salju: mati'}</span>
-            </button>
-          </div>
-        )}
+        <div className="topbar-actions">
+          {IS_CHRISTMAS && (
+            <>
+              <button
+                type="button"
+                className="snow-toggle"
+                onClick={toggleMusic}
+                aria-pressed={music}
+                title={music ? 'Hentikan musik' : 'Putar Silent Night versi kotak musik'}
+              >
+                <Music size={15} aria-hidden="true" />
+                <span className="snow-toggle-text">Musik</span>
+              </button>
+              <button
+                type="button"
+                className="snow-toggle"
+                onClick={toggleSnow}
+                aria-pressed={snow}
+                title={snow ? 'Hentikan salju' : 'Turunkan salju'}
+              >
+                <Snowflake size={15} aria-hidden="true" />
+                <span className="snow-toggle-text">Salju</span>
+              </button>
+            </>
+          )}
+          <ThemeToggle />
+        </div>
       </header>
       <main>
-        {/* Halaman baru langsung tampil dan cukup memudar masuk. Tidak menunggu halaman lama
-            keluar, dan tidak digeser: kartu ber-blur mahal digambar ulang kalau seluruh halaman bergerak. */}
         <motion.div key={pathname} variants={page} initial={isFirstPage ? false : 'initial'} animate="animate">
           {outlet}
         </motion.div>
       </main>
       <footer className="footer">
-        <p>Dibuat dengan rasa penasaran. Semua bisikan bersifat anonim.</p>
+        <p>Semua pesan di sini anonim.</p>
       </footer>
     </div>
   );
@@ -129,10 +128,9 @@ function Layout() {
 function NotFound() {
   return (
     <section className="hero">
-      <p className="eyebrow">404</p>
-      <h1>Bisikan ini nyasar.</h1>
+      <h1>Halaman ini nggak ada.</h1>
       <p className="lede">
-        Halaman yang kamu cari tidak ada. <Link to="/">Kembali ke beranda</Link>.
+        Mungkin link-nya salah ketik. <Link to="/">Balik ke beranda</Link>.
       </p>
     </section>
   );
@@ -140,7 +138,6 @@ function NotFound() {
 
 export default function App() {
   return (
-    // reducedMotion="user": animasi gerak otomatis dimatikan kalau OS minta reduced motion.
     <MotionConfig reducedMotion="user">
       <Routes>
         <Route element={<Layout />}>

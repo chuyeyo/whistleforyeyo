@@ -25,9 +25,8 @@ export default function AdminLogin() {
   return (
     <section className="narrow">
       <div className="hero">
-        <p className="eyebrow">khusus pemilik telinga</p>
         <h1>Halo, {OWNER_NAME}.</h1>
-        <p className="lede">Masukkan password untuk membaca bisikan yang masuk.</p>
+        <p className="lede">Masukin password buat baca pesan yang masuk.</p>
       </div>
 
       <form className="card" onSubmit={handleSubmit}>

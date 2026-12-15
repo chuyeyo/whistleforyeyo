@@ -7,14 +7,11 @@ import { OWNER_NAME } from '../config.js';
 import { fadeUp, stagger } from '../motion.js';
 import { IS_CHRISTMAS } from '../season.js';
 
-// Form menyusul setelah teks hero selesai muncul.
 const fadeUpLate = {
   ...fadeUp,
   show: { ...fadeUp.show, transition: { ...fadeUp.show.transition, delay: 0.24 } },
 };
 
-// Papan terakhir disimpan di browser, jadi kunjungan berikutnya langsung tampil
-// sementara versi terbaru diambil di belakang layar.
 const CACHE_KEY = 'wfy:board';
 
 function readCache() {
@@ -26,7 +23,7 @@ function readCache() {
   }
 }
 
-// Request dimulai saat file ini dimuat, tidak menunggu React selesai menggambar.
+// Mulai fetch sebelum render pertama.
 let boardRequest = api.board();
 boardRequest.catch(() => {}); // cegah peringatan "unhandled rejection"; error ditangani di useEffect
 
@@ -53,7 +50,6 @@ export default function Home() {
   const [board, setBoard] = useState(initialBoard);
 
   useEffect(() => {
-    // Request awal hanya dipakai sekali; kunjungan berikutnya ke beranda ambil yang baru.
     const request = boardRequest ?? api.board();
     boardRequest = null;
     let active = true;
@@ -65,7 +61,7 @@ export default function Home() {
         try {
           localStorage.setItem(CACHE_KEY, JSON.stringify(messages));
         } catch {
-          // Penyimpanan penuh atau diblokir: tidak masalah, cache hanya bonus.
+          // cache cuma bonus
         }
       })
       .catch(() => {
@@ -80,16 +76,18 @@ export default function Home() {
   return (
     <>
       <motion.section className="hero" variants={stagger(0.08)} initial="hidden" animate="show">
-        <motion.p className="eyebrow" variants={fadeUp}>
-          {IS_CHRISTMAS ? 'psst… selamat natal & tahun baru' : 'psst…'}
-        </motion.p>
         <motion.h1 variants={fadeUp}>
-          Ada rahasia yang mau kamu bisikkan ke <em>{OWNER_NAME}</em>?
+          Bisikin sesuatu ke <em>{OWNER_NAME}</em>.
         </motion.h1>
         <motion.p className="lede" variants={fadeUp}>
-          Pengakuan, pertanyaan, kritik, atau sekadar sapaan. Namamu tidak perlu ikut. Kalau mau,
-          selipkan satu lagu yang mewakili isi hatimu.
+          Nggak usah pakai nama. Mau curhat, nanya, ngritik, atau cuma nyapa juga boleh. Kalau ada
+          lagu yang pas, selipin sekalian.
         </motion.p>
+        {IS_CHRISTMAS && (
+          <motion.p className="season-note" variants={fadeUp}>
+            Selamat natal &amp; tahun baru, btw.
+          </motion.p>
+        )}
       </motion.section>
 
       <motion.div variants={fadeUpLate} initial="hidden" animate="show">
@@ -98,21 +96,20 @@ export default function Home() {
 
       <section className="board" aria-labelledby="board-title">
         <div className="section-head">
-          <h2 id="board-title">Bisikan yang sudah dijawab</h2>
-          <p className="muted">Dipilih dan dibalas langsung oleh {OWNER_NAME}.</p>
+          <h2 id="board-title">Yang udah dibalas</h2>
+          <p className="muted">Dipilih sendiri sama {OWNER_NAME}.</p>
         </div>
 
         {board.status === 'loading' && <BoardSkeleton />}
-        {board.status === 'error' && <p className="error">Papan bisikan gagal dimuat.</p>}
+        {board.status === 'error' && <p className="error">Papannya lagi nggak bisa dimuat.</p>}
         {board.status === 'ready' && board.messages.length === 0 && (
           <div className="empty">
-            <p>Belum ada bisikan yang dijawab.</p>
-            <p className="muted">Jadilah yang pertama berbisik.</p>
+            <p>Belum ada yang dibalas.</p>
+            <p className="muted">Mungkin kamu yang pertama?</p>
           </div>
         )}
 
         {board.status === 'ready' && board.messages.length > 0 && (
-          // Kartu muncul bergantian saat papan masuk ke layar.
           <motion.div
             className="stack"
             variants={stagger()}
