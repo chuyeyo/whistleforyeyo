@@ -110,17 +110,11 @@ export default function Home() {
         )}
 
         {board.status === 'ready' && board.messages.length > 0 && (
-          <motion.div
-            className="stack"
-            variants={stagger()}
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, amount: 0.05 }}
-          >
+          <div className="stack">
             {board.messages.map((m) => (
-              <WhisperCard key={m.id} message={m} />
+              <WhisperCard key={m.id} message={m} reveal />
             ))}
-          </motion.div>
+          </div>
         )}
       </section>
     </>

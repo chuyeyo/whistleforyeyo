@@ -9,7 +9,7 @@ import './styles.css';
 
 document.documentElement.dataset.season = SEASON;
 if (SEASON === 'natal') {
-  document.querySelector('link[rel="icon"]')?.setAttribute('href', '/favicon-burung-natal.svg');
+  document.querySelector('link[rel="icon"]')?.setAttribute('href', '/logo-natal.svg');
 }
 initTheme();
 

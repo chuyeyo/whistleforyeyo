@@ -3,6 +3,7 @@ import { MotionConfig, motion } from 'motion/react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Route, Routes, useLocation, useOutlet } from 'react-router';
 import Backdrop from './components/Backdrop.jsx';
+import Logo from './components/Logo.jsx';
 import ThemeToggle from './components/ThemeToggle.jsx';
 import { page } from './motion.js';
 import { createMusicBox } from './musicbox.js';
@@ -78,7 +79,7 @@ function Layout() {
       <header className="topbar">
         <Link to="/" className="brand">
           <span className="brand-logo">
-            <img src={IS_CHRISTMAS ? '/favicon-burung-natal.svg' : '/favicon-burung.svg'} alt="" width="28" height="28" />
+            <Logo />
             {IS_CHRISTMAS && <SantaHat />}
           </span>
           <span>

@@ -232,9 +232,7 @@ main {
   letter-spacing: -0.01em;
 }
 
-.brand img {
-  border-radius: 8px;
-}
+
 
 .brand em {
   font-style: normal;
@@ -575,27 +573,61 @@ textarea:focus {
   overflow-y: auto;
 }
 
-/* ───────── Whisper card ───────── */
+/* ───────── Kartu bisikan: balon kata gaya manga ─────────
+   Bisikan = garis putus-putus (konvensi komik untuk berbisik).
+   Balasan = garis tegas + screentone, ekornya dari arah berlawanan. */
 .whisper {
   display: grid;
-  gap: 14px;
-}
-
-.whisper.is-unread {
-  border-color: var(--accent);
+  gap: 6px;
+  padding-bottom: 20px; /* ruang untuk ekor balon */
 }
 
 .whisper-head {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 0.875rem;
+  margin: 0 8px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 
 .whisper-from {
-  font-weight: 600;
+  font-weight: 700;
   color: var(--ink);
+}
+
+.balloon {
+  position: relative;
+  display: grid;
+  gap: 12px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 2px dashed var(--ink);
+  border-radius: 26px;
+}
+
+.balloon-tail {
+  position: absolute;
+  left: 34px;
+  bottom: -21px;
+  width: 34px;
+  height: 24px;
+  overflow: visible;
+}
+
+.balloon-tail path {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.whisper.is-unread .balloon-whisper,
+.whisper.is-unread .balloon-whisper .balloon-tail path {
+  border-color: var(--accent);
+  stroke: var(--accent);
 }
 
 .whisper-body {
@@ -606,23 +638,39 @@ textarea:focus {
 }
 
 .reply {
-  border-left: 3px solid var(--accent);
-  background: var(--accent-soft);
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  padding: 10px 14px;
   display: grid;
-  gap: 2px;
+  gap: 6px;
+  margin: 26px 0 0 34px;
 }
 
 .reply-label {
-  font-size: 0.6875rem;
+  justify-self: end;
+  margin: 0 8px;
+  font-size: 0.8125rem;
   font-weight: 700;
-  color: var(--accent);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: var(--ink);
 }
 
-.reply p {
+.balloon-reply {
+  border: 2.5px solid var(--ink);
+  border-radius: 22px;
+  background-color: var(--surface);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.3px);
+  background-size: 6px 6px;
+}
+
+.balloon-reply .balloon-tail {
+  left: auto;
+  right: 30px;
+  transform: scaleX(-1);
+}
+
+.balloon-reply .balloon-tail path {
+  stroke-width: 2.5;
+  stroke-dasharray: none;
+}
+
+.balloon-reply p {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -630,11 +678,13 @@ textarea:focus {
 .reply-editor {
   display: grid;
   gap: 10px;
+  margin-top: 8px;
 }
 
 .actions {
   display: grid;
   gap: 10px;
+  margin-top: 8px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
 }
@@ -1069,6 +1119,7 @@ html.lenis body {
 .brand-logo {
   position: relative;
   display: inline-flex;
+  color: var(--accent);
 }
 
 .santa-hat {
