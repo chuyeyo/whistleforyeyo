@@ -1,15 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <pattern id="t" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.95" fill="#17223a"/></pattern>
-    <clipPath id="c"><circle cx="30" cy="34" r="22"/></clipPath>
-    <mask id="m"><rect width="64" height="64" fill="#fff"/><circle cx="21" cy="24" r="22" fill="#000"/></mask>
-  </defs>
-  <circle cx="30" cy="34" r="23" fill="#fff" stroke="#fff" stroke-width="9"/>
-  <circle cx="54" cy="12" r="5.5" fill="#fff" stroke="#fff" stroke-width="8"/>
-  <g clip-path="url(#c)"><rect width="64" height="64" fill="url(#t)" mask="url(#m)"/></g>
-  <circle cx="30" cy="34" r="23" fill="none" stroke="#17223a" stroke-width="4"/>
-  <path d="M15 31a16 16 0 0 1 11-12" fill="none" stroke="#17223a" stroke-width="3" stroke-linecap="round"/>
-  <circle cx="16.5" cy="38" r="2.2" fill="#17223a"/>
-  <circle cx="54" cy="12" r="5.5" fill="#fff" stroke="#17223a" stroke-width="3"/>
-  <path d="M50 30 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6z" fill="#fff" stroke="#17223a" stroke-width="1.6" stroke-linejoin="round"/>
+  <g fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round">
+    <ellipse cx="25" cy="18" rx="22" ry="13"/><path d="M10 26 L5 37 L19 29z"/>
+    <ellipse cx="39" cy="44" rx="21" ry="11.5"/><circle cx="56" cy="57" r="2.6"/><circle cx="60.5" cy="61" r="1.6"/>
+  </g>
+  <ellipse cx="25" cy="18" rx="22" ry="13" fill="#fff" stroke="#17223a" stroke-width="3"/>
+  <path d="M10 27.5 L5 37 L18 29.5" fill="#fff" stroke="#17223a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M11.5 26 L16 28.5" stroke="#fff" stroke-width="3"/>
+  <text x="25" y="22.4" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="12" fill="#17223a">Yeyo!</text>
+  <ellipse cx="39" cy="44" rx="21" ry="11.5" fill="#fff" stroke="#17223a" stroke-width="2.5" stroke-dasharray="4.5 3"/>
+  <circle cx="56" cy="57" r="2.4" fill="#fff" stroke="#17223a" stroke-width="2"/>
+  <circle cx="60.5" cy="61" r="1.5" fill="#17223a"/>
+  <text x="39" y="48" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-style="italic" font-size="11" fill="#3b4660">huft..</text>
 </svg>

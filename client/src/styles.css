@@ -283,50 +283,76 @@ main {
   margin-bottom: 6px;
 }
 
-.hero-chat-me {
-  display: grid;
-  justify-items: start;
-  gap: 10px;
-}
-
-.hero-chat-me > svg {
-  margin-left: 2px;
-}
-
-/* Teks gaya efek suara manga, tanpa balon */
-.chat-shout {
+.balloon {
   position: relative;
-  margin-bottom: 26px;
-  rotate: -7deg;
-  font-size: 1.75rem;
+  display: inline-block;
+  padding: 5px 14px;
+  background: #fff;
+  color: #17223a;
+  border: 2.5px solid #17223a;
+  border-radius: 999px;
   font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.01em;
-  color: var(--accent);
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
-/* Garis seru kecil di pojok kanan atas */
-.chat-shout::after {
+/* Teriakan: agak miring, ekor runcing ke kiri bawah */
+.balloon-shout {
+  margin-bottom: 30px;
+  rotate: -5deg;
+}
+
+.balloon-shout::before,
+.balloon-shout::after {
   content: '';
   position: absolute;
-  right: -14px;
-  top: -6px;
-  width: 12px;
-  height: 14px;
-  background:
-    linear-gradient(var(--accent), var(--accent)) 0 100% / 3px 9px no-repeat,
-    linear-gradient(var(--accent), var(--accent)) 100% 0 / 3px 12px no-repeat;
-  rotate: 25deg;
-  border-radius: 2px;
+  left: 14px;
+  border-style: solid;
+  border-color: transparent;
 }
 
-.chat-sigh {
-  margin-left: 30px;
-  rotate: 4deg;
-  font-size: 1.125rem;
+.balloon-shout::before {
+  bottom: -13px;
+  border-width: 12px 12px 0 0;
+  border-top-color: #17223a;
+}
+
+.balloon-shout::after {
+  bottom: -8px;
+  left: 17px;
+  border-width: 8px 8px 0 0;
+  border-top-color: #fff;
+}
+
+/* Hela napas: garis putus-putus, ekornya titik-titik ke gelembung */
+.balloon-sigh {
+  margin-bottom: 4px;
+  rotate: 3deg;
+  border-style: dashed;
   font-weight: 700;
-  font-style: italic;
-  color: var(--muted);
+  color: #3b4660;
+}
+
+.sigh-dot {
+  position: absolute;
+  background: #fff;
+  border: 2px solid #17223a;
+  border-radius: 50%;
+}
+
+.sigh-dot-1 {
+  right: 10px;
+  bottom: -11px;
+  width: 9px;
+  height: 9px;
+}
+
+.sigh-dot-2 {
+  right: 2px;
+  bottom: -18px;
+  width: 6px;
+  height: 6px;
 }
 
 .lede {
