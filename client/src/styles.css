@@ -293,75 +293,40 @@ main {
   margin-left: 2px;
 }
 
-.balloon {
+/* Teks gaya efek suara manga, tanpa balon */
+.chat-shout {
   position: relative;
-  display: inline-block;
-  padding: 5px 14px;
-  background: #fff;
-  color: #17223a;
-  border: 2.5px solid #17223a;
-  border-radius: 999px;
+  margin-bottom: 26px;
+  rotate: -7deg;
+  font-size: 1.75rem;
   font-weight: 900;
-  font-size: 0.9375rem;
-  line-height: 1.2;
-  white-space: nowrap;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  color: var(--accent);
 }
 
-/* Teriakan: agak miring, ekor runcing ke kiri bawah */
-.balloon-shout {
-  margin-bottom: 30px;
-  rotate: -5deg;
-}
-
-.balloon-shout::before,
-.balloon-shout::after {
+/* Garis seru kecil di pojok kanan atas */
+.chat-shout::after {
   content: '';
   position: absolute;
-  left: 14px;
-  border-style: solid;
-  border-color: transparent;
+  right: -14px;
+  top: -6px;
+  width: 12px;
+  height: 14px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) 0 100% / 3px 9px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) 100% 0 / 3px 12px no-repeat;
+  rotate: 25deg;
+  border-radius: 2px;
 }
 
-.balloon-shout::before {
-  bottom: -13px;
-  border-width: 12px 12px 0 0;
-  border-top-color: #17223a;
-}
-
-.balloon-shout::after {
-  bottom: -8px;
-  left: 17px;
-  border-width: 8px 8px 0 0;
-  border-top-color: #fff;
-}
-
-/* Hela napas: garis putus-putus, ekornya titik-titik ke gelembung */
-.balloon-sigh {
-  margin-left: 26px;
-  border-style: dashed;
+.chat-sigh {
+  margin-left: 30px;
+  rotate: 4deg;
+  font-size: 1.125rem;
   font-weight: 700;
-  color: #3b4660;
-}
-
-.sigh-dot {
-  position: absolute;
-  background: #fff;
-  border: 2px solid #17223a;
-  border-radius: 50%;
-}
-
-.sigh-dot-1 {
-  left: 8px;
-  bottom: -11px;
-  width: 9px;
-  height: 9px;
-}
-
-.sigh-dot-2 {
-  left: 0;
-  bottom: -18px;
-  width: 6px;
-  height: 6px;
+  font-style: italic;
+  color: var(--muted);
 }
 
 .lede {
@@ -672,6 +637,7 @@ textarea:focus {
 
 .whisper-head {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 12px;
   font-size: 0.875rem;
@@ -679,7 +645,8 @@ textarea:focus {
 }
 
 .whisper-from {
-  font-weight: 600;
+  font-size: 1.0625rem;
+  font-weight: 800;
   color: var(--ink);
 }
 
