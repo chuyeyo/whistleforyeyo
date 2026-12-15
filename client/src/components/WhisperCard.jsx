@@ -24,7 +24,7 @@ const WhisperCard = forwardRef(function WhisperCard(
       ref={ref}
       layout="position"
       {...(onScroll ? scrollReveal : { variants: card, exit: 'exit' })}
-      className={`whisper ${highlight ? 'is-unread' : ''}`}
+      className={`card whisper ${highlight ? 'is-unread' : ''}`}
     >
       <header className="whisper-head">
         <span className="whisper-from">{message.name || 'Anonim'}</span>
@@ -33,20 +33,14 @@ const WhisperCard = forwardRef(function WhisperCard(
         </time>
       </header>
 
-      {/* Garis putus-putus = berbisik, seperti di komik/manga. */}
-      <div className="balloon balloon-whisper">
-        <p className="whisper-body">{message.body}</p>
-        {message.song && <SongCard song={message.song} />}
-        <Tail />
-      </div>
+      <p className="whisper-body">{message.body}</p>
+
+      {message.song && <SongCard song={message.song} />}
 
       {message.reply && (
         <div className="reply">
           <span className="reply-label">Balasan {OWNER_NAME}</span>
-          <div className="balloon balloon-reply">
-            <p>{message.reply}</p>
-            <Tail />
-          </div>
+          <p>{message.reply}</p>
         </div>
       )}
 
@@ -54,14 +48,5 @@ const WhisperCard = forwardRef(function WhisperCard(
     </motion.article>
   );
 });
-
-// Ekor balon. Isinya menimpa garis balon supaya ekor menyatu dengan badannya.
-function Tail() {
-  return (
-    <svg className="balloon-tail" viewBox="0 0 34 24" aria-hidden="true">
-      <path d="M2 1 Q6 14 -6 22 Q14 19 24 1" />
-    </svg>
-  );
-}
 
 export default WhisperCard;

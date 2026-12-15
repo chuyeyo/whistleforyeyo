@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
+import HeroChat from '../components/HeroChat.jsx';
 import WhisperCard from '../components/WhisperCard.jsx';
 import WhisperForm from '../components/WhisperForm.jsx';
 import { OWNER_NAME } from '../config.js';
@@ -76,6 +77,7 @@ export default function Home() {
   return (
     <>
       <motion.section className="hero" variants={stagger(0.08)} initial="hidden" animate="show">
+        <HeroChat />
         <motion.h1 variants={fadeUp}>
           Bisikin sesuatu ke <em>{OWNER_NAME}</em>.
         </motion.h1>

@@ -232,8 +232,6 @@ main {
   letter-spacing: -0.01em;
 }
 
-
-
 .brand em {
   font-style: normal;
   color: var(--accent);
@@ -275,6 +273,95 @@ main {
   padding: 28px 0 24px;
   display: grid;
   gap: 10px;
+}
+
+/* Potongan komik di atas judul */
+.hero-chat {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: 6px;
+}
+
+.hero-chat-me {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.hero-chat-me > svg {
+  margin-left: 2px;
+}
+
+.balloon {
+  position: relative;
+  display: inline-block;
+  padding: 5px 14px;
+  background: #fff;
+  color: #17223a;
+  border: 2.5px solid #17223a;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Teriakan: agak miring, ekor runcing ke kiri bawah */
+.balloon-shout {
+  margin-bottom: 30px;
+  rotate: -5deg;
+}
+
+.balloon-shout::before,
+.balloon-shout::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.balloon-shout::before {
+  bottom: -13px;
+  border-width: 12px 12px 0 0;
+  border-top-color: #17223a;
+}
+
+.balloon-shout::after {
+  bottom: -8px;
+  left: 17px;
+  border-width: 8px 8px 0 0;
+  border-top-color: #fff;
+}
+
+/* Hela napas: garis putus-putus, ekornya titik-titik ke gelembung */
+.balloon-sigh {
+  margin-left: 26px;
+  border-style: dashed;
+  font-weight: 700;
+  color: #3b4660;
+}
+
+.sigh-dot {
+  position: absolute;
+  background: #fff;
+  border: 2px solid #17223a;
+  border-radius: 50%;
+}
+
+.sigh-dot-1 {
+  left: 8px;
+  bottom: -11px;
+  width: 9px;
+  height: 9px;
+}
+
+.sigh-dot-2 {
+  left: 0;
+  bottom: -18px;
+  width: 6px;
+  height: 6px;
 }
 
 .lede {
@@ -573,61 +660,27 @@ textarea:focus {
   overflow-y: auto;
 }
 
-/* ───────── Kartu bisikan: balon kata gaya manga ─────────
-   Bisikan = garis putus-putus (konvensi komik untuk berbisik).
-   Balasan = garis tegas + screentone, ekornya dari arah berlawanan. */
+/* ───────── Whisper card ───────── */
 .whisper {
   display: grid;
-  gap: 6px;
-  padding-bottom: 20px; /* ruang untuk ekor balon */
+  gap: 14px;
+}
+
+.whisper.is-unread {
+  border-color: var(--accent);
 }
 
 .whisper-head {
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  margin: 0 8px;
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
 .whisper-from {
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
-}
-
-.balloon {
-  position: relative;
-  display: grid;
-  gap: 12px;
-  padding: 16px 18px;
-  background: var(--surface);
-  border: 2px dashed var(--ink);
-  border-radius: 26px;
-}
-
-.balloon-tail {
-  position: absolute;
-  left: 34px;
-  bottom: -21px;
-  width: 34px;
-  height: 24px;
-  overflow: visible;
-}
-
-.balloon-tail path {
-  fill: var(--surface);
-  stroke: var(--ink);
-  stroke-width: 2;
-  stroke-dasharray: 5 4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.whisper.is-unread .balloon-whisper,
-.whisper.is-unread .balloon-whisper .balloon-tail path {
-  border-color: var(--accent);
-  stroke: var(--accent);
 }
 
 .whisper-body {
@@ -638,39 +691,23 @@ textarea:focus {
 }
 
 .reply {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 10px 14px;
   display: grid;
-  gap: 6px;
-  margin: 26px 0 0 34px;
+  gap: 2px;
 }
 
 .reply-label {
-  justify-self: end;
-  margin: 0 8px;
-  font-size: 0.8125rem;
+  font-size: 0.6875rem;
   font-weight: 700;
-  color: var(--ink);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
-.balloon-reply {
-  border: 2.5px solid var(--ink);
-  border-radius: 22px;
-  background-color: var(--surface);
-  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.3px);
-  background-size: 6px 6px;
-}
-
-.balloon-reply .balloon-tail {
-  left: auto;
-  right: 30px;
-  transform: scaleX(-1);
-}
-
-.balloon-reply .balloon-tail path {
-  stroke-width: 2.5;
-  stroke-dasharray: none;
-}
-
-.balloon-reply p {
+.reply p {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -678,13 +715,11 @@ textarea:focus {
 .reply-editor {
   display: grid;
   gap: 10px;
-  margin-top: 8px;
 }
 
 .actions {
   display: grid;
   gap: 10px;
-  margin-top: 8px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
 }

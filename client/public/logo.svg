@@ -1,11 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <style>
-    svg { color: #2f63b0; }
-    @media (prefers-color-scheme: dark) { svg { color: #8fb4f5; } }
-  </style>
-  <circle cx="30" cy="34" r="24" fill="currentColor" opacity=".16"/>
-  <circle cx="30" cy="34" r="24" fill="none" stroke="currentColor" stroke-width="5"/>
-  <path d="M15 30a16 16 0 0 1 11-12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="16" cy="40" r="3" fill="currentColor"/>
-  <circle cx="56" cy="10" r="5" fill="none" stroke="currentColor" stroke-width="3.5"/>
+  <defs>
+    <pattern id="t" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.95" fill="#17223a"/></pattern>
+    <clipPath id="c"><circle cx="30" cy="34" r="22"/></clipPath>
+    <mask id="m"><rect width="64" height="64" fill="#fff"/><circle cx="21" cy="24" r="22" fill="#000"/></mask>
+  </defs>
+  <circle cx="30" cy="34" r="23" fill="#fff" stroke="#fff" stroke-width="9"/>
+  <circle cx="54" cy="12" r="5.5" fill="#fff" stroke="#fff" stroke-width="8"/>
+  <g clip-path="url(#c)"><rect width="64" height="64" fill="url(#t)" mask="url(#m)"/></g>
+  <circle cx="30" cy="34" r="23" fill="none" stroke="#17223a" stroke-width="4"/>
+  <path d="M15 31a16 16 0 0 1 11-12" fill="none" stroke="#17223a" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="16.5" cy="38" r="2.2" fill="#17223a"/>
+  <circle cx="54" cy="12" r="5.5" fill="#fff" stroke="#17223a" stroke-width="3"/>
+  <path d="M50 30 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6z" fill="#fff" stroke="#17223a" stroke-width="1.6" stroke-linejoin="round"/>
 </svg>
