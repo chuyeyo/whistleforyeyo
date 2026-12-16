@@ -4,7 +4,7 @@
 
 const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
-const ADMIN_URL = process.env.PUBLIC_URL ? `${process.env.PUBLIC_URL.replace(/\/$/, '')}/admin` : null;
+const ADMIN_URL = process.env.PUBLIC_URL ? `${process.env.PUBLIC_URL.replace(/\/$/, '')}/atmin` : null;
 
 export const telegramEnabled = Boolean(TOKEN && CHAT_ID);
 

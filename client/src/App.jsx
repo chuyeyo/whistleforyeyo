@@ -143,8 +143,8 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="admin" element={<Admin />} />
-          <Route path="admin/login" element={<AdminLogin />} />
+          <Route path="atmin" element={<Admin />} />
+          <Route path="atmin/login" element={<AdminLogin />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

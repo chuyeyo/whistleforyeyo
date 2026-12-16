@@ -104,7 +104,7 @@ export default function Admin() {
       const { messages, stats } = await api.listMessages(filter);
       setData({ status: 'ready', messages, stats });
     } catch (err) {
-      if (err.status === 401) navigate('/admin/login', { replace: true });
+      if (err.status === 401) navigate('/atmin/login', { replace: true });
       else setData((d) => ({ ...d, status: 'error' }));
     }
   }, [filter, navigate]);
@@ -119,7 +119,7 @@ export default function Admin() {
       await action();
       await load();
     } catch (err) {
-      if (err.status === 401) navigate('/admin/login', { replace: true });
+      if (err.status === 401) navigate('/atmin/login', { replace: true });
       else setError(err.message);
     }
   }
@@ -141,7 +141,7 @@ export default function Admin() {
   async function logoutAll() {
     if (!window.confirm('Keluarkan SEMUA perangkat yang sedang login, termasuk yang ini?')) return;
     await api.logoutAll().catch(() => {});
-    navigate('/admin/login', { replace: true });
+    navigate('/atmin/login', { replace: true });
   }
 
   return (

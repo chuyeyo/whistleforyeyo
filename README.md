@@ -65,7 +65,7 @@ npm run setup:telegram   # (opsional) sambungkan notifikasi Telegram
 npm run dev          # server :3001 + client :5173
 ```
 
-Buka http://localhost:5173. Inbox admin ada di http://localhost:5173/admin.
+Buka http://localhost:5173.
 
 ### Deploy (Vercel + Turso, gratis)
 

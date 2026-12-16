@@ -15,7 +15,7 @@ export default function AdminLogin() {
     setError('');
     try {
       await api.login(password);
-      navigate('/admin', { replace: true });
+      navigate('/atmin', { replace: true });
     } catch (err) {
       setError(err.message);
       setBusy(false);
